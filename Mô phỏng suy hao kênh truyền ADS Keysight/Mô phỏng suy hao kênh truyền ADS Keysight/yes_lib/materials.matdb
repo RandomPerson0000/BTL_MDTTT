@@ -1,0 +1,10 @@
+<!DOCTYPE Materials>
+<Materials>
+    <Conductors/>
+    <Dielectrics>
+        <Dielectric er_real="9.6" valuefreq="1 GHz" mur_real="1" mur_imag="" heat_capacity="1.73E+06" highfreq="1 THz" name="Alumina" electron_path="" loss_type="1" thermal_conductivity="25.25" lowfreq="1 KHz" thermal_conductivity_in_z="" er_imag="" er_loss=""/>
+        <Dielectric er_real="4.6" valuefreq="1 GHz" mur_real="1" mur_imag="" heat_capacity="" highfreq="1 THz" name="FR_4" electron_path="" loss_type="1" thermal_conductivity="" lowfreq="1 KHz" thermal_conductivity_in_z="" er_imag="" er_loss="0.01"/>
+    </Dielectrics>
+    <Semiconductors/>
+    <roughness/>
+</Materials>

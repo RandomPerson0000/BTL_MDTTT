@@ -1,0 +1,6 @@
+Added Component: Designator=RX2(ANTENNA_5GHZ)
+Added Component: Designator=TX1(ANTENNA_5GHZ)
+Added Component: Designator=TX2(ANTENNA_5GHZ)
+Added Member To Class: ClassName=btl mdttt.~(44) Member=Component RX2 Patch_ANT_5GHz
+Added Member To Class: ClassName=btl mdttt.~(44) Member=Component TX1 Patch_ANT_5GHz
+Added Member To Class: ClassName=btl mdttt.~(44) Member=Component TX2 Patch_ANT_5GHz

@@ -1,0 +1,16 @@
+#Momentum: B.2020.00.283 (*) built: Jul 17 2019 
+#Momentum Date and Time: Mon May  4 08:33:02 2026
+
+Overall database status : 1 (file present and valid)
+
+Frequency range : from 0.003503009699 GHz to 10 GHz.
+
+Requested frequency range : from 0.003503009699 GHz to 10 GHz.
+
+Individual status fields : (0 = FALSE, 1 = TRUE)
+ File exists             : 1
+ Substrates match        : 1
+ Frequency-range matches : 1
+
+Corresponding potentialpath : C:\Users\HP/
+Corresponding potentialname : C:\Users\HP\\substrates\0001.sdb

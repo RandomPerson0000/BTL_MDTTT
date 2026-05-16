@@ -1,0 +1,58 @@
+; Top Design: "yes_lib:tunning_not pef:schematic"
+; Netlisted using Hierarchy Policy: "Standard"
+
+Options ResourceUsage=yes UseNutmegFormat=no EnableOptim=no TopDesignName="yes_lib:tunning_not pef:schematic" DcopOutputNodeVoltages=yes DcopOutputPinCurrents=yes DcopOutputAllSweepPoints=no DcopOutputDcopType=0
+; Library Name: yes_lib
+; Cell Name: transmission line
+; View Name: emModel
+define "transmission#20line" ( P1  P2  Ref=0 ) 
+;parameters 
+; MomCmpt model has node 0 as implicit reference. Ref node will be ignored and assumed to be grounded!
+em_data_name="yes_lib:transmission line:emModel"
+MomCmpt:em_data  P1 P2 \
+    name=em_data_name \
+    paramFile="" \
+    modelFile="D:/ADS/btlmdttt/yes_wrk/yes_lib/transmission#20line/em%Model/model.ndx" \
+    ModelReuse=1 \
+    ModelType="MOMMW" \
+    ExtrapolationMode="linear" \
+    EnforcePassivity=-1
+end "transmission#20line"
+
+; Library Name: yes_lib
+; Cell Name: tunning_not pef
+; View Name: emModel
+define "tunning_not#20pef" ( P1  Ref=0 ) 
+;parameters 
+; MomCmpt model has node 0 as implicit reference. Ref node will be ignored and assumed to be grounded!
+em_data_name="yes_lib:tunning_not pef:emModel"
+MomCmpt:em_data  P1 \
+    name=em_data_name \
+    paramFile="" \
+    modelFile="D:/ADS/btlmdttt/yes_wrk/yes_lib/tunning_not#20pef/em%Model/model.ndx" \
+    ModelReuse=1 \
+    ModelType="MOMMW" \
+    ExtrapolationMode="linear" \
+    EnforcePassivity=-1
+end "tunning_not#20pef"
+
+model MSub1 MSUB H=1.6 mm Er=4.4 Mur=1 Cond=1.0E+50 Hu=1e+33 mm T=0 mm TanD=0 Rough=0 mm DielectricLossModel=1 FreqForEpsrTanD=1.0 GHz LowFreqForTanD=1.0 kHz HighFreqForTanD=1.0 THz RoughnessModel=2 
+S_Param:SP1 CalcS=yes CalcY=no CalcZ=no GroupDelayAperture=1e-4 FreqConversion=no FreqConversionPort=1 StatusLevel=2 CalcNoise=no SortNoise=0 BandwidthForNoise=1.0 Hz DevOpPtLevel=0 \
+SweepVar="freq" SweepPlan="SP1_stim" OutputPlan="SP1_Output" 
+
+SweepPlan: SP1_stim Start=0 GHz Stop=9 GHz Step=0.2 GHz 
+
+OutputPlan:SP1_Output \
+      Type="Output" \
+      UseEquationNestLevel=yes \
+      EquationNestLevel=2 \
+      UseSavedEquationNestLevel=yes \
+      SavedEquationNestLevel=2
+
+#load "python","LinearCollapse"
+Component Module="LinearCollapse" Type="ModelExtractor" NetworkRepresentation=2
+Port:TermG1  N__8 0 Num=1 Z=70 Ohm Noise=yes 
+"tunning_not#20pef":Antenna  N__6 
+"transmission#20line":X1  N__8 N__4 
+C:C1  N__4 0 C=0.3 pF 
+L:L1  N__4 N__6 L=0.8 nH Noise=yes  

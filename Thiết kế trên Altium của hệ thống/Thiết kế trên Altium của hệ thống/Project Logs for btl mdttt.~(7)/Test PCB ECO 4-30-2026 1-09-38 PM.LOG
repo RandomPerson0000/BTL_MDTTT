@@ -1,0 +1,11 @@
+Removed Pin From Net: NetName=NetC21_1 Pin=U1-M7
+Removed Pin From Net: NetName=NetC20_1 Pin=U1-M8
+Removed Pin From Net: NetName=NetC22_2 Pin=U8-3
+Removed Pin From Net: NetName=NetC23_2 Pin=U8-4
+Change Component Library : Designator=RX1 Old Library=Anten_handmake.SchLib New Library=LQG15HN1N6S02D.SchLib
+Added Pin To Net: NetName=NetC20_1 Pin=U1-M7
+Added Pin To Net: NetName=NetC21_1 Pin=U1-M8
+Added Pin To Net: NetName=NetC23_2 Pin=U8-3
+Added Pin To Net: NetName=NetC22_2 Pin=U8-4
+Change Net Name : Old Net Name=NetL2_2 New Net Name=TX2_ANT
+Change Net Name : Old Net Name=NetL4_2 New Net Name=RX2_ANT
